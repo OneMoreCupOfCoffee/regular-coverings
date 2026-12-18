@@ -5,10 +5,10 @@ authors:
   - family-names: Beauchamp
     given-names: Nicholas
     orcid: "https://orcid.org/0009-0003-4940-3863"
-version: "v1"
+version: "v2"
 date-released: 2026-12-18
 repository-code: "https://github.com/OneMoreCupOfCoffee/regular-coverings"
-url: "https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v1"
+url: "https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v2"
 preferred-citation:
   type: generic
   title: "Few distinct chains in regular coverings of minimal LYM orders"
@@ -17,5 +17,5 @@ preferred-citation:
       given-names: Nicholas
       orcid: "https://orcid.org/0009-0003-4940-3863"
   year: 2026
-  version: "v1"
-  url: "https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v1"
+  version: "v2"
+  url: "https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v2"

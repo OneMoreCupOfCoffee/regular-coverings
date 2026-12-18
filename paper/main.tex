@@ -1,5 +1,5 @@
-% Preprint v1, 18 December 2026. No external figures or bibliography.
-% Run twice: pdflatex -no-shell-escape -halt-on-error main.tex
+% Preprint v2, 18 December 2026. No external figures or bibliography.
+% Run three times with pdflatex -no-shell-escape -halt-on-error main.tex
 \documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm}
@@ -19,7 +19,7 @@
     NICHOLAS BEAUCHAMP\hfil REGULAR COVERINGS}%
   \let\@evenhead\@oddhead
   \def\@oddfoot{\color{slate}\sffamily\footnotesize
-    Preprint v1\quad\textbullet\quad 18 December 2026\hfill\thepage}%
+    Preprint v2\quad\textbullet\quad 18 December 2026\hfill\thepage}%
   \let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{review}
@@ -48,73 +48,78 @@ of minimal LYM orders\par}
 
 \begin{abstract}
 A regular covering of a ranked poset is a nonempty multiset of full chains
-with equal frequencies within each rank. We prove that deciding whether
-a covering can use at most \(k\) distinct chains is \(\NP\)-complete on
-minimal LYM orders with three ranks of sizes \(m,m+1,m\). This holds both
-for unrestricted repetitions and for coverings of minimum total size.
-Two trees force all adjacent frequencies and leave a single
-minimum-support transportation problem. For every minimal LYM order
-of height two we give a formula for the optimum under both conventions.
-It yields a polynomial-time test for equality in the upper bound of
-West, Harper and Daykin.
+in which points of the same rank occur equally often. In 1983, West, Harper
+and Daykin asked how efficiently one can compute the fewest distinct chains
+in such a covering. We prove that deciding whether \(k\) distinct chains
+suffice is \(\NP\)-complete even for minimal Lubell--Yamamoto--Meshalkin
+(LYM) orders with rank sizes \(m,m+1,m\). Two trees force the edge
+frequencies at a given total and leave a single transportation table to
+optimize. For every minimal three-rank LYM order we show that increasing
+the total above its minimum cannot reduce the number of distinct chains.
+Our formula for this number gives a polynomial-time test for equality in
+the upper bound of West, Harper and Daykin.
 \end{abstract}
 
 \heads{Two ways to count a covering}
-Let \(P\) be a finite ranked poset with nonempty levels \(P_0,\ldots,P_h\).
-Write \(n_i=|P_i|\) and \(\rho(x)=i\) for \(x\in P_i\).
-A \emph{full chain} visits every level. Give each such chain \(C\)
-a nonnegative integer multiplicity \(u_C\). The two counts of interest are
+Consider two bottom points, one middle point and two top points. All four
+paths through the three levels are allowed. We can use each path once, or
+pair the bottom points with distinct top points and use each resulting
+path twice. Either way we use every edge twice. The first covering has four
+distinct paths and the second has only two.
+
+Let \(P\) be a finite ranked poset of height \(h\), with \(h+1\) nonempty
+ranks \(P_0,\ldots,P_h\). Thus height two means three ranks.
+Write \(n_i=|P_i|\) and \(\rho(x)=i\) for
+\(x\in P_i\). A \emph{full chain} visits every rank. Assign each full
+chain \(C\) a nonnegative integer multiplicity \(u_C\). We distinguish
+the total size \(L\) and the support size \(s\) of the resulting multiset,
 \[
- L=\sum_C u_C\quad\text{(total size)},\qquad
- s=|\{C:u_C>0\}|\quad\text{(support size)}.
+ L=\sum_C u_C,\qquad s=|\{C:u_C>0\}|.
 \]
 A \emph{regular covering} has \(L>0\) and
-\(\sum_{C\ni x}u_C=L/n_i\) at each \(x\in P_i\).
+\(\sum_{C\ni x}u_C=L/n_i\) for every \(x\in P_i\).
 
-The same adjacent counts can have different support sizes. With two bottom
-points, one middle point and two top points, use all four triples once.
-Alternatively, pair the bottom points with different top points and
-repeat both triples twice. Each edge occurs twice either way.
+The \emph{LYM property} requires \(\sum_{x\in A}1/n_{\rho(x)}\le 1\)
+for every antichain \(A\). Kleitman~\cite[Theorem~1, p.~79]{K} showed
+that this is equivalent to the existence of a regular covering.
+An LYM order is \emph{minimal} if deleting any one cover relation destroys
+the property. We retain the vertices and their ranks and take the
+transitive closure of the remaining edges.
 
-The LYM property requires \(\sum_{x\in A}1/n_{\rho(x)}\le 1\) for each antichain
-\(A\). By Kleitman~\cite[Theorem~1, p.~79]{K}, this is equivalent to the existence
-of a regular covering. An LYM order
-is \emph{minimal} if deleting any one cover relation from the ranked diagram
-destroys this property. We retain the vertices and their ranks and take the
-transitive closure of the remaining edges. West, Harper and Daykin~\cite[pp.~304--308]{WHD}
-give the minimum total \(L_0=\lcm(n_0,\ldots,n_h)\) and show that one can
-achieve it with \(s\le |P|-h\). On p.~308 they raise the question of computing
-the least support size efficiently, even for minimal orders.
+For LYM orders, West, Harper and Daykin~\cite[Theorems~2 and~3]{WHD}
+proved that the least
+total is \(L_0=\lcm(n_0,\ldots,n_h)\) and that some covering of this total
+has \(s\le |P|-h\). On p.~308 they ask whether one can compute the least
+support efficiently, even for minimal orders.
 
 \begin{theorem}\label{thm:main}
 Given an explicit ranked diagram of height two and an integer \(k\ge 0\),
 deciding whether the diagram is a minimal LYM order admitting a regular
 covering with \(s\le k\) is \(\NP\)-complete. The same holds with the additional
 requirement \(L=L_0\). Hardness holds already for rank sizes \(m,m+1,m\)
-and two subdivided trees as adjacent incidence graphs.
+with both adjacent incidence graphs subdivided trees.
 \end{theorem}
 
-The local optimization is a known minimum-support transportation problem
-(Section~3). The two trees force its margins at a single middle point.
-Every other middle point contributes a fixed number of distinct chains.
-Section~6 gives a polynomial test for equality in the bound \(s\le |P|-2\).
+For every minimal three-rank LYM order, Theorem~\ref{thm:exact} gives the
+same minimum support at every possible total. It also gives a polynomial
+test for whether this minimum equals \(|P|-2\).
 \newpage
 
 \heads{Two trees on the same vertices}
 
-Take two lists of positive integers \(w_1,\ldots,w_a\) and \(v_1,\ldots,v_b\) with
+We want the counts of chains through one middle point \(o\) to form a table
+with prescribed row and column sums. To force these sums by regularity,
+we make them the branch sizes of two trees rooted at \(o\).
+Take positive integers \(w_1,\ldots,w_a\) and \(v_1,\ldots,v_b\) with
 \begin{equation}\label{eq:room}
  \sum_{i=1}^a w_i=\sum_{j=1}^b v_j=m>0,\qquad a+b\le m.
 \end{equation}
-Use a middle level \(Y=\{o\}\cup I\), where \(o\notin I\) and \(|I|=m\).
-Construct a rooted tree \(T_-\) on \(Y\) with root \(o\). Partition \(I\)
-into branches of sizes \(w_i\). Join each branch center to \(o\), and
-join every other point of that branch to its center. Construct \(T_+\)
-in the same way, using the sizes \(v_j\). Choose the two sets of centers
-disjointly. To do so, reserve \(a+b\) labels for the two sets before filling
-the remaining places independently in each tree. For arbitrary positive integer margins of
-equal sum, common rescaling makes~\eqref{eq:room} possible.
-
+Both trees have vertex set \(Y=\{o\}\cup I\), the middle rank, with
+\(o\notin I\) and \(|I|=m\). To form \(T_-\), partition \(I\) into
+branches of sizes \(w_i\). In each branch designate one point as center.
+Join it to \(o\) and to every other point in its branch. Form \(T_+\) similarly with sizes
+\(v_j\). Reserve \(a+b\) distinct centers in \(I\) before filling the
+remaining places independently in each tree.
 \begin{center}
 \setlength{\unitlength}{1pt}
 \color{ink}
@@ -146,12 +151,11 @@ precisely the covers. The diagram has \(3m+1\) points and \(4m\) covers.
 Each adjacent incidence graph subdivides every edge of its tree once.
 
 \subhead{Forced frequencies}
-The rank sizes imply \(m\mid L\) and \(m+1\mid L\), so
-\(L=m(m+1)t\) for some integer \(t\ge 1\). At this total an outer point
-occurs \((m+1)t\) times and a middle point \(mt\) times.
-The next observation is the single-tree rule of Etkind and Lev
-\cite[Theorems 5.2 and 6.1]{EL}, with a common scaling factor.
-
+The coprime rank sizes \(m\) and \(m+1\) both divide \(L\), so
+\(L=m(m+1)t\) for an integer \(t\ge 1\). Each outer point occurs
+\((m+1)t\) times and each middle point \(mt\) times. The next lemma
+applies the rule of Etkind and Lev~\cite[Theorems 5.2 and 6.1]{EL}
+at scale \(t\).
 \begin{lemma}\label{lem:tree}
 For an edge \(e\) of either tree and an endpoint \(y\), let \(C(e,y)\)
 be the component of the tree minus \(e\) that excludes \(y\).
@@ -168,12 +172,11 @@ a leaf the sole incident difference must vanish. Remove this leaf and
 repeat until all differences vanish.
 \end{proof}
 
-\subhead{Where the leaves lie}
-Remark~1 of~\cite[p.~306]{WHD} locates every leaf in the larger rank
-when the ranks differ. Indeed, one neighbor in the larger rank could
-not supply the frequency required at a point of the smaller rank.
-Here the smaller rank consists of subdivision points of degree two.
-The larger rank can contain both leaves and branching vertices.
+\subhead{Example}
+In Figure~1, removing \(o1\) from \(T_-\) separates three points from
+\(o\). At \(t=1\), the corresponding bottom point sends three copies
+to \(o\) and three to point \(1\). The bottom point for \(o2\) sends two
+copies to \(o\) and four to point \(2\). Thus \(o\) receives \(3+2=5\) copies.
 \newpage
 
 \heads{Pairing the incoming and outgoing copies}
@@ -190,38 +193,43 @@ column sums \(tv_j\). The support size of the covering is
 \end{proposition}
 
 \begin{proof}
-At a middle point \(y\), put its bottom neighbors in rows and its top
-neighbors in columns. An entry counts copies of the corresponding full
-chain through \(y\). Lemma~\ref{lem:tree} fixes all row and column sums.
-Conversely, tables with these sums give a regular covering by taking the
-indicated multiplicities. Choices at different \(y\) are independent, and
-each chain contributes to just one table.
+At each middle point \(y\), form a table with one row per bottom neighbor
+and one column per top neighbor. The entry at a row and column counts
+copies of the chain joining those two points through \(y\).
+Lemma~\ref{lem:tree} fixes each row and column sum. Conversely, any
+tables with these sums give a regular covering. The tables can be chosen
+independently because each full chain visits just one middle point.
 
-At \(o\) the opposite components are precisely the branches, giving the
-claimed margins. For existence at \(t=1\), let \(X_{ij}\) count points
-of \(I\) belonging to branch \(i\) in \(T_-\) and branch \(j\) in \(T_+\).
-Multiplication by \(t\) gives an example at every scale.
+At \(o\) the components opposite the root are precisely the branches.
+The row sums are therefore \(tw_i\) and the column sums \(tv_j\). Such
+a table exists at scale one. Take \(X_{ij}\) to be the number of points
+of \(I\) in both branch \(i\) of \(T_-\) and branch \(j\) of \(T_+\).
+Multiplying these entries by \(t\) gives a table at every scale.
 
-For \(y\ne o\), one of its two degrees \(d_-(y),d_+(y)\) equals one by
-disjointness of the centers. A table with one row or one column is
-forced. All entries are positive, so it contributes
-\(d_-(y)+d_+(y)-1\) distinct chains. Each tree has degree sum \(2m\).
-Omitting the root and summing these contributions gives
+For \(y\ne o\), let \(d_-(y)\) and \(d_+(y)\) be its degrees in the two
+trees. Since the sets of centers are disjoint, at least one degree is
+one. In a single row each entry is its column sum, and in a single
+column each entry is its row sum. The table is therefore unique and all
+its entries are positive. It contributes \(d_-(y)+d_+(y)-1\) distinct
+chains. Each tree has degree sum \(2m\). After excluding the root we get
 \[
   \sum_{y\ne o}\bigl(d_-(y)+d_+(y)-1\bigr)
    =(2m-a)+(2m-b)-m=3m-a-b.
 \]
-This proves~\eqref{eq:support} and the bijection. Existence at scale one
-establishes the LYM property and attains the least possible total.
+This proves the bijection and~\eqref{eq:support}. The covering at scale
+one establishes the LYM property and attains the least possible total.
 
-Delete the incidence between the outer point for \(e\) and \(y\). Write
-\(r=|C(e,y)|\). The \(r-1\) outer points for edges internal to \(C(e,y)\),
-together with the point for \(e\), now have all their middle neighbors in
-\(C(e,y)\). They form an antichain with the \(m+1-r\) middle points outside it.
-Its weight is \(r/m+(m+1-r)/(m+1)=1+r/[m(m+1)]>1\).
-This proves minimality on either side of the middle rank.
+To check minimality, choose a tree edge \(e\) with endpoint \(y\) and
+delete the incidence between the outer point for \(e\) and \(y\).
+Write \(r=|C(e,y)|\). The \(r-1\) outer points for edges
+internal to \(C(e,y)\), together with the point for \(e\), now have all
+their middle neighbors in \(C(e,y)\). They form an antichain with the
+\(m+1-r\) middle points outside it. The weight of this antichain is
+\[
+  \frac{r}{m}+\frac{m+1-r}{m+1}=1+\frac{r}{m(m+1)}>1.
+\]
+The same argument applies to either outer rank.
 \end{proof}
-
 \subhead{Reading Figure~1}
 In the illustrated trees the left branches are \(\{1,3,4\}\) and \(\{2,5\}\).
 The right branches are \(\{2,3\}\) and \(\{1,4,5\}\). Their intersections give
@@ -231,94 +239,119 @@ preserves both margins and reduces the support from \(15\) to \(13\).
 
 \subhead{The local optimization problem}
 Minimizing \(|\supp X|\) is fixed charge transportation with unit fixed
-charges and no variable costs. See Schrenk, Finke and Cung~\cite{SFC}
-and Chen, Li and Liang~\cite[\S5 and Theorem~7]{CLL}. In debt clearing,
-P\u{a}tca\c{s}~\cite[Lemma~8 and Theorem~9]{Patcas} uses one payment per
-item as a \partprob{} threshold. In flow decomposition, Vatinlen et al.%
-~\cite[Appendix A, Fig.~8]{VCCM} use the same \(3q\) incoming and \(q\)
-outgoing flows at one vertex as in Section~4. Here uniform frequencies
-within ranks force these flows, up to a common factor, in a minimal LYM order.
+charges and no variable costs. See Schrenk, Finke and Cung~\cite{SFC},
+Chen, Li and Liang~\cite[\S5 and Theorem~7]{CLL} and the journal
+article~\cite{LLCX}. In debt clearing, P\u{a}tca\c{s}~\cite[Lemma~8 and
+Theorem~9]{Patcas} uses one payment per item as a \partprob{} threshold.
+In flow decomposition, Vatinlen et al.~\cite[Appendix A, Fig.~8]{VCCM}
+use the same \(3q\) incoming and \(q\) outgoing flows at one vertex as
+in Section~4. Here uniform frequencies within ranks force these flows,
+up to a common factor, in a minimal LYM order.
 \newpage
 
 \heads{Proof of Theorem~\ref{thm:main}}
 
 \subhead{Hardness}
-Use the strongly NP-complete problem \partprob{}
-\cite[Theorem~4.4]{GJ}, with the numbers encoded in unary.
-Given \(q\ge1\) and \(3q\) positive integers \(w_i\) satisfying
+We reduce from \partprob{} with numbers encoded in unary. This problem
+is NP-complete by the strong NP-completeness result
+of~\cite[Theorem~4.4]{GJ}. Given positive integers \(q,d\) and \(3q\)
+positive item sizes \(w_i\) satisfying
 \[
  \sum_i w_i=qd,\qquad d/4<w_i<d/2,
 \]
-the question is whether the items can be partitioned into \(q\) triples
-of sum \(d\). We may assume \(d\ge4\) by multiplying every size and
-\(d\) by four. Set
+can we divide the items into \(q\) triples of sum \(d\)? If necessary
+we multiply all sizes and \(d\) by four to ensure \(d\ge4\).
+
+Use the construction of Section~2 with one row for each item and one
+column for each of \(q\) bins of capacity \(d\). Thus
 \[
- a=3q,\quad b=q,\quad v_j=d,\quad m=qd,\quad k=3m-q.
+ a=3q,\qquad b=q,\qquad v_j=d,\qquad m=qd.
 \]
-Then \(a+b=4q\le m\), as required in~\eqref{eq:room}. Construct the diagram
-of Section~2. By~\eqref{eq:support}, the budget \(s\le k\) allows at most
-\(3q\) positive entries at the root. All \(3q\) rows have positive sum,
-so each uses exactly one cell. If row \(i\) uses column \(f(i)\), then
+We have room for the two sets of centers since \(4q\le m\).
+By~\eqref{eq:support}, every covering uses exactly \(3m-4q\) distinct
+chains away from the root. Each of the \(3q\) rows at the root has
+positive sum and needs at least one occupied cell. Choose the budget
+to be the sum of these two lower bounds,
+\[
+       k=(3m-4q)+3q=3m-q.
+\]
+A covering meets this budget precisely when each row uses a single
+cell. In that case the entire item goes into one bin. If row \(i\) uses
+column \(f(i)\), the column sums give
 \[
     \sum_{i:\, f(i)=j} t w_i=t d
     \quad\Longrightarrow\quad
     \sum_{i:\, f(i)=j} w_i=d.
 \]
-The strict size bounds force exactly three items in each column. Thus
-even an arbitrary positive scale yields a solution to \partprob{}.
-Conversely a partition defines a table at \(t=1\) by placing \(w_i\)
-in its assigned column and zeros elsewhere. Proposition~\ref{prop:tables}
-extends it to a minimum-total covering with \(s=k\).
+Two items weigh less than \(d\), and four weigh more than \(d\), so
+each bin holds exactly three. Cancelling \(t\) shows why even a covering
+with arbitrarily many repetitions yields a partition of the original items.
 
-The \(3m+1\) vertices and \(4m\) cover relations can be listed by reserving
-the first \(3q\) and next \(q\) labels as centers and filling each tree in
-order. This takes polynomial time in the unary input length, since \(m\)
-is the sum of the item sizes. Explicit transitive closure would also have
-polynomial size. This proves hardness under either convention.
+Conversely, given a partition, put \(w_i\) in the column assigned to row
+\(i\) and zeros elsewhere in that row. Proposition~\ref{prop:tables} gives
+a covering at scale one with \(s=k\). Thus a solution to \partprob{}
+suffices even when the total must be \(L_0\).
 
-\subhead{Recognizing the input class}
-Minimality is tested as part of the input. Check that the diagram has three nonempty ranks, edges between
-successive ranks, and a full chain through every point. For each adjacent
-pair, test whether the allowed edges carry nonnegative integer flows with
-sum \(L_0/n_i\) at each vertex of rank \(i\). This is bipartite flow with
-the stated supplies and demands. A covering of minimum total gives both
-flows. Conversely integral flows can be joined at each middle point by
-pairing the two lists of copies in any order. Thus the minimum-total
-theorem of~\cite[Theorem~2]{WHD} and the LYM equivalence make this a
-test for the LYM property. Repeat the test after each single edge deletion
-on the same ranks, rejecting if any deletion still passes. Integral max
-flow is polynomial here, since \(L_0\le n_0 n_1 n_2\).
+The diagram has \(3m+1\) vertices and \(4m\) cover relations. Reserve
+the first \(3q\) and next \(q\) points of \(I\) as centers, then fill
+each tree in order. Since \(m\) is the sum of the item sizes, this
+takes polynomial time in the unary input length.
 
-\subhead{Minimum-total certificates}
-List at most \(k\) distinct legal triples with positive multiplicities.
-Check that their sum is \(L_0\) and count occurrences of every vertex.
-There are at most \(n_0n_1n_2\) triples, and \(L_0\le n_0n_1n_2\).
+\subhead{Recognizing minimal LYM orders}
+First check that the diagram has three nonempty ranks and all edges
+go up exactly one rank. Every point must lie on a full chain, since it
+has positive frequency in any regular covering. A point with no neighbor
+in an adjacent rank forms an antichain of weight greater than one
+with that entire rank.
+
+For each adjacent pair of ranks, test whether its edges can carry
+nonnegative integer flows totaling \(L_0/n_i\) at each point of rank \(i\).
+These are bipartite flow problems. A regular covering of total \(L_0\)
+gives both flows. Conversely, we can pair the incoming and outgoing
+copies at each middle point in any order to get such a covering. By
+the LYM equivalence and~\cite[Theorem~2]{WHD}, this test is exact.
+
+Repeat the LYM test after deleting each edge in turn, retaining all
+points and their ranks. A deletion leaving a point on no full chain fails
+the test immediately. The original order is minimal if it passes and
+every deletion fails. There are polynomially many flow tests and each
+has total flow at most \(L_0\le n_0 n_1 n_2\).
 \newpage
 
-\subhead{Unrestricted-total certificates}
-Let \(N=|P|\). There are at most \(n_0 n_1 n_2\) legal triples. For any
-proposed support \(S\) of at most \(k\) triples, normalize the multiplicity
-of each triple \(C\) by the total to obtain variables \(p_C\) satisfying
+\subhead{Certificates at the least total}
+List at most \(k\) distinct legal triples with positive integer multiplicities.
+Check that the multiplicities sum to \(L_0\) and that each point of rank
+\(i\) occurs exactly \(L_0/n_i\) times. Both the number of possible
+triples and \(L_0\) are at most \(n_0n_1n_2\).
+
+\subhead{Certificates with unrestricted repetitions}
+An unrestricted covering might have large multiplicities. We show that
+a polynomial number of bits always suffices to certify its support bound.
+Let \(N=|P|\). Given a covering supported on a set \(S\) of at most
+\(k\) legal triples, divide each multiplicity by the total to obtain weights
+\(p_C\) satisfying
 \begin{equation}\label{eq:cert}
   p_C\ge0,\qquad
   n_{\rho(x)}\sum_{C\in S:\,x\in C} p_C=1 \quad (x\in P).
 \end{equation}
-The probabilities sum to one by summing the equations on one rank.
-Any rational solution can be cleared of denominators to produce a
-covering with support contained in \(S\).
+Summing the equations over one rank gives \(\sum_C p_C=1\).
+Clearing denominators in any rational solution produces a covering
+with support contained in \(S\).
 
-If feasible, take a solution with the fewest positive entries.
-Their columns in~\eqref{eq:cert} are linearly independent. Otherwise a
-nonzero dependence, with sign chosen to decrease some entry, lets us
-move until a positive entry first reaches zero, keeping feasibility.
+If~\eqref{eq:cert} is feasible, choose a solution with the fewest positive
+entries. The corresponding columns of the equation matrix are linearly
+independent. Otherwise, choose a nonzero dependence with a negative
+coefficient. Adding a positive multiple of the dependence to those entries
+preserves the equations. Stop when the first positive entry reaches zero.
+This gives a solution with fewer positive entries, a contradiction.
+
 For \(r\le N\) positive entries, select \(r\) independent rows of this
 column submatrix. Cramer's rule gives rational weights. Each relevant
-determinant has absolute value at most \(r!\,N^r\), including those
-with a column replaced by ones. Hence each numerator and denominator
-requires \(O(N\log N)\) bits. The triples and weights can be checked
-directly in polynomial time. This proves membership in \(\NP\) and
-completes the proof of Theorem~\ref{thm:main}.\hfill\(\square\)
-
+determinant has absolute value at most \(r!\,N^r\), including those with
+a column replaced by ones. Thus each numerator and denominator uses
+\(O(N\log N)\) bits. The triples and weights are verifiable in polynomial
+time. This proves membership in \(\NP\) for both versions and completes
+the proof of Theorem~\ref{thm:main}.\hfill\(\square\)
 \heads{One extra distinct chain}
 
 Take \(q=2\) and \(d=13\). Both instances below have ranks \(26,27,26\),
@@ -341,50 +374,54 @@ between the bins. Each column sums to \(13\).
  70+7=77
 \end{array}
 \]
-On the left, each bin takes \(4+4+5\). On the right, every item is even,
-so no group of whole items totals \(13\). Cancellation of \(t\) in the
-proof rules out six occupied cells at every scale. Splitting the six into
-one and five attains seven cells. Thus one extra distinct chain is both
-necessary and sufficient, even when repetitions are unrestricted.
+On the left, each bin takes \(4+4+5\). On the right, all items are even,
+so no group of whole items totals \(13\). A table with six occupied
+cells would yield just such a group after cancelling \(t\). Splitting
+the item of size six into one and five attains seven cells at scale one.
+Multiplying this table by \(t\) attains the same support at every scale.
 
-As a check on the counts, each diagram has \(79\) points and height
-two. The general bound of West, Harper and Daykin gives \(79-2=77\).
-The second instance attains that bound, while the first admits a
-strict saving with the same rank sizes and total.
+Each order has 79 points and height two. The upper bound of West, Harper
+and Daykin is \(79-2=77\). Only the second order requires all 77 chains,
+although both orders have the same rank sizes and least total.
 \newpage
 
-\heads{The exact extremal test on three ranks}
+\heads{When is the upper bound attained?}
 
-Consider any minimal LYM order with three nonempty ranks. Write
-\(N=|P|\) and \(L_0=\lcm(n_0,n_1,n_2)\). Denote its two adjacent
-bipartite graphs by \(G_-,G_+\), and their numbers of connected
-components by \(c_-,c_+\).
+West, Harper and Daykin~\cite[p.~308]{WHD} also asked when every regular
+covering needs at least \(|P|-h\) distinct chains. We answer this question
+for minimal LYM orders of height two.
 
-\subhead{Forced labels in general}
-In a regular covering give each edge the number of triples using it.
-Conversely, integral edge tables with the prescribed margins can be
-joined at each middle point by matching copies. Minimality forces every
-label to be positive, since a zero would allow deletion. Both graphs are
-forests by~\cite[Remark~1]{WHD}. Indeed, around a cycle we could add and
-subtract the smallest cycle label alternately, choosing the parity that
-zeros a smallest edge. The margins would be unchanged, contradicting
-positivity after joining the tables.
+Let \(P\) be such an order, with \(N=|P|\) and \(L_0=\lcm(n_0,n_1,n_2)\).
+The \emph{admissible totals} are precisely the positive multiples of \(L_0\).
+Uniform frequencies require divisibility by each rank size, and we can
+repeat a covering of total \(L_0\). Denote the bipartite graphs between
+successive ranks by \(G_-,G_+\) and their component counts by \(c_-,c_+\).
 
-At total \(L_0\), an edge in a graph with left and right ranks of sizes
-\(u,v\) has label \(L_0(i/u-j/v)\), where \(i,j\) count the left and
-right vertices in the component containing its left endpoint after
-cutting the edge. Subtracting the right margins from the left margins
-in this component cancels every internal edge. Thus the labels are
-unique and scale together with the total. They are integral at \(L_0\)
-by divisibility and positive by minimality.
+\subhead{Why the edge counts are forced}
+Label each edge by the number of chains using it, counting repetitions.
+Every label must be positive, since an edge of label zero could be
+deleted without affecting the covering. Both graphs are forests
+by~\cite[Remark~1]{WHD}. Indeed, on a cycle choose an edge of smallest
+label \(z\). Subtract \(z\) from this edge and alternately add and
+subtract \(z\) on the remaining edges around the cycle. The cycle has
+even length, so all point totals are unchanged. Pairing the copies at
+each middle point gives a covering with the chosen edge unused.
+
+Consider an edge of either forest between ranks of sizes \(u,v\), drawn
+left to right. Cut the edge and let \(i,j\) count the left and right
+vertices in the component containing its left endpoint. Subtract the
+right point totals from the left point totals in this component. Every
+internal edge cancels, leaving just the label of the cut edge. At total
+\(L\) it is therefore \(L(i/u-j/v)\). Thus fixing \(L\) determines all
+labels, and increasing \(L\) scales them together.
 
 \subhead{Balanced blocks}
-At a middle point \(y\) let the incoming and outgoing lists of labels at
-total \(L_0\) have lengths \(d_y,e_y\). Both lists sum to \(W=L_0/n_1\).
-A balanced block consists of a nonempty set of incoming indices and
-a nonempty set of outgoing indices with equal sums. Denote by
-\(\kappa_y\) the largest number of such blocks partitioning all indices.
-Equal labels on different edges have separate indices.
+At a middle point \(y\), list the incoming and outgoing labels at total
+\(L_0\). Write \(d_y,e_y\) for the lengths of the lists. Both lists sum to
+\(W=L_0/n_1\). A \emph{balanced block} consists of a nonempty set of
+incoming indices and a nonempty set of outgoing indices with equal sums.
+Equal labels on different edges have separate indices. Let \(\kappa_y\)
+be the largest number of balanced blocks partitioning all indices at \(y\).
 
 \begin{theorem}\label{thm:exact}
 For a minimal LYM order on three ranks the minimum support at
@@ -392,144 +429,135 @@ For a minimal LYM order on three ranks the minimum support at
 \[
  s(P)=N-c_--c_+-\sum_{y\in P_1}(\kappa_y-1).
 \]
-It equals \(N-2\) precisely when both graphs are connected and at
-no middle point do the two lists have a common subset sum strictly
-between \(0\) and \(W\). This condition is decidable in polynomial time.
+Equality \(s(P)=N-2\) holds precisely when both graphs are connected
+and, at every middle point, the only common subset sums of the two lists
+are \(0\) and \(W\). This condition is decidable in polynomial time.
 \end{theorem}
 
 \begin{proof}
-At \(y\) consider the bipartite support graph of the table pairing
-incoming and outgoing labels. Each component is a balanced block.
-Thus the graph needs at least \(d_y+e_y-\kappa_y\) edges.
-Conversely choose a partition with \(\kappa_y\) blocks. Within each
-block ship the minimum of the remaining supply and demand at any two
-positive indices on opposite sides. Each step exhausts at least one
-index, and the last exhausts two. The resulting integral table uses at
-most the number of indices in the block minus one positive entries.
-Summing proves the local formula, the balanced partition identity
-of~\cite[\S5]{CLL}. Common scaling preserves the partitions.
+At \(y\) form the table of chain multiplicities as in Section~3. Join a
+row to a column for each positive entry. Every connected component of this
+bipartite graph is a balanced block, since the same entries contribute
+to the row and column sums within that component. A connected component
+on \(r\) vertices has at least \(r-1\) edges. With \(d_y+e_y\) vertices and
+at most \(\kappa_y\) components, the graph has at least
+\(d_y+e_y-\kappa_y\) edges.
 
-Each full chain passes through a unique middle point. The tables may
-be chosen independently, since their margins already give the required
-frequency of each adjacent edge. Thus their minima add. The two forests
-have \(n_0+n_1-c_-\) and \(n_1+n_2-c_+\) edges. Consequently
+Conversely, choose a partition into \(\kappa_y\) blocks. Within each block,
+pick a row and a column with positive remaining sums. Enter the smaller
+sum in their cell and deduct it from both sums. At least one index is
+exhausted at each step, and two at the last. A block on \(r\) indices
+therefore needs at most \(r-1\) positive entries. All entries are integers.
+This proves the local minimum \(d_y+e_y-\kappa_y\), the balanced partition
+identity of~\cite[\S5]{CLL}. Common scaling preserves the partitions.
+
+\newpage
+The tables can be chosen independently once the labels are fixed. Each
+chain visits one middle point, so the minimum supports add. The forests
+have \(n_0+n_1-c_-\) and \(n_1+n_2-c_+\) edges. Counting these edges
+at their middle endpoints gives
 \[
  \sum_y(d_y+e_y-\kappa_y)
   =N+n_1-c_--c_+-\sum_y\kappa_y,
 \]
-which gives the asserted formula at all admissible totals.
+as claimed.
 
-Since each \(c_\pm\) and each \(\kappa_y\) is at least one, equality
-with \(N-2\) holds precisely when they all equal one. Two or more
-blocks exist exactly when there is a common proper positive subset sum.
-In a partition with at least two blocks, any single block gives a
-common proper subset sum. Conversely, matching nonempty proper
-subsets and their complements give two blocks.
+Both component counts and every \(\kappa_y\) are at least one. The minimum
+equals \(N-2\) precisely when all of them equal one. If a partition has
+two or more blocks, any one block gives a common subset sum strictly
+between \(0\) and \(W\). Conversely, subsets with such a common sum
+form one block and their complements form a second.
 
-Compute the components and labels by tree traversal. For each list,
-mark zero initially and, for each label \(z\), mark \(j\) if \(j-z\)
-is marked, scanning downwards from \(W\) to \(z\). This enumerates
-precisely the subset sums by induction over the labels. Compare the
-marks in positions \(1,\ldots,W-1\) for the two lists. Since
-\(W\le n_0n_2\) and the total number of labels in the lists is
-\(O(N)\), these scans take \(O(N^3)\) elementary operations.
+Compute components and labels by tree traversal. For each list, mark
+zero initially. For each label \(z\), scan from \(W\) down to \(z\),
+marking \(j\) if \(j-z\) is marked. Since we scan downwards, any mark
+at \(j-z\) predates the current scan. Each edge can therefore be used
+at most once. By induction, the final marks are exactly the
+subset sums. Compare the two lists of marks at positions \(1,\ldots,W-1\).
+Since \(W\le n_0n_2\) and the two forests together have \(O(N)\) edges,
+the scans take \(O(N^3)\) elementary operations.
 \end{proof}
 
-\subhead{How the two questions fit together}
-For the trees of Section~2, only the root can have more than one
-balanced block. Thus \(s(P)=3m-\kappa_o\). In the reduction we ask
-whether \(\kappa_o=q\), meaning that all \(q\) bins can stand separately.
-Testing extremality asks only whether a second block exists. For
-\(q>2\), failure to fill the bins with whole items need not mean
-extremality. The examples of Section~5 have \(q=2\), where the two
-tests coincide up to negation.
+\subhead{Three bins}
+For the trees of Section~2 both graphs are connected, and only the root
+can have more than one block. Thus \(s(P)=3m-\kappa_o\).
+In Section~4, meeting the budget requires \(\kappa_o=q\), one block
+per bin. Attaining the upper bound requires \(\kappa_o=1\). With two
+bins these exhaust the possibilities.
 
-\subhead{Finite check}
-As a check independent of the local decomposition, we enumerated
-minimal labelled diagrams with all three rank sizes between one and
-four. After relabelling within ranks, 28,251 diagrams reduced to 101
-representatives. For each, two mixed integer programs minimized the
-number of full triples used, once with integral multiplicities summing
-to \(L_0\) and once with normalized masses. Both agreed with
-Theorem~\ref{thm:exact} throughout, with 4,334 labelled diagrams
-attaining the upper bound. Feasible witnesses were checked by rational
-arithmetic. The solver's lower bounds are numerical. The proof above
-is independent of this comparison.
-
+For three bins of capacity 13, consider the nine items
+\(4,4,4,4,4,4,4,5,6\). One bin takes \(4+4+5\), giving one balanced block
+and leaving a second block of total 26. Every group of sum 13 needs
+the only odd item, so three separate blocks are impossible. Hence
+\(\kappa_o=2\) and \(s(P)=3\cdot39-2=115\), between the budget 114 and
+the upper bound 116.
 \heads{Scope and verification}
 
-The hardness statement concerns exact support minimization with the
-diagram supplied explicitly. The additive cost in~\eqref{eq:support}
-precludes transferring approximation ratios by the same argument alone.
-Theorem~\ref{thm:exact} treats the equality question on p.~308
-of~\cite{WHD} for minimal three-rank orders. Arbitrary heights and
-nonminimal orders are outside its scope.
+\subhead{Approximation}
+Theorem~\ref{thm:main} concerns exact optimization. Write \(C=3m-a-b\)
+for the fixed cost away from the root in~\eqref{eq:support} and \(r^*\)
+for the minimum support at the root. An \(\alpha\)-approximation for
+total support permits a root support \(r\) satisfying
+\[
+ C+r\le\alpha(C+r^*)\qquad\Longleftrightarrow\qquad
+ r\le\alpha r^*+(\alpha-1)C.
+\]
+The extra term prevents us from inferring the same approximation
+ratio for transportation by this reduction alone.
 
-\subhead{Formal evidence}
-The \href{https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v1}{Lean~4 supplement}
-states four claims in \texttt{formal/Question.lean} and assembles
-their proofs as \texttt{Review.certified} in \texttt{formal/Seal.lean}.
-Its paths follow the two incidence relations.
-\begin{itemize}
-\setlength{\itemsep}{3pt}
-\item \texttt{construction} gives a realization of the two lists under
-the hypotheses of~\eqref{eq:room}.
-\item \texttt{reduction} proves feasibility at scale one, positivity of
-the required incidences, and the equivalence at threshold \(3m-b\)
-to assigning each whole row to a column with the prescribed totals.
-It treats both conventions on repetitions.
-\item \texttt{partition} specializes this result to every realization of
-the bounded item data, with threshold \(3qd-q\) and triples of sum \(d\).
-\item \texttt{faithful} gives a bijection with legal triples and equates
-the direct vertex-count condition with the unrestricted path model
-at every support threshold. The minimum-total model
-uses \texttt{possible T 1 k}. At scale one each outer vertex occurs
-\(m+1\) times and each middle vertex occurs \(m\) times. Summing
-one rank gives exactly \(m(m+1)=L_0\).
-\end{itemize}
+\subhead{Finite check}
+For rank sizes from one to four, we enumerated 28,251 minimal labelled
+three-rank LYM diagrams. Relabelling within ranks reduced these to 101
+representatives. For each representative, two mixed integer programs
+minimized support on full triples, one using integral multiplicities of
+total \(L_0\), the other using normalized masses. Both agreed with
+Theorem~\ref{thm:exact} throughout. The upper bound was attained in 4,334
+labelled diagrams. We checked feasible witnesses by rational arithmetic.
+The solver's lower bounds are numerical and play no role in the proof.
 \newpage
-\subhead{A separate least-total check}
-The file \texttt{formal/Minimum.lean} works with the same two
-trees, \(m>0\), and an arbitrary support budget \(k\). It puts natural
-multiplicities directly on legal triples. Its predicate
-\texttt{directAt} asks for uniform vertex counts within each rank, at
-most \(k\) positive triples and a specified positive total \(L\). It
-does not prescribe the three common counts.
 
-Theorem \texttt{Review.minimum\_direct} proves that
-\texttt{possible T 1 k} is equivalent to this direct condition at
-\(L=m(m+1)\). Summing each rank determines the counts in the reverse
-direction. The lemmas \texttt{direct\_lcm} and
-\texttt{consecutive\_lcm} give divisibility, and
-\texttt{minimum\_attained} proves that this total is attained and
-is least. The supplement includes separate exports of these
-four declarations and of the reduction.
+\subhead{Formal verification}
+The \href{https://github.com/OneMoreCupOfCoffee/regular-coverings/releases/tag/v2}{Lean~4 supplement}
+states four claims in \texttt{formal/Question.lean}. The theorem
+\texttt{Review.certified} in \texttt{formal/Seal.lean} assembles the proofs.
+The first claim, \texttt{construction}, realizes the two lists
+under~\eqref{eq:room}. The second, \texttt{reduction}, proves feasibility
+at scale one and positivity of the required incidences. It equates the
+budget test at \(3m-b\) with assigning whole rows to columns of the
+prescribed totals, under both conventions on repetitions.
 
-\subhead{What remains in the written proof}
-The formal results cover the finite incidence reduction and the
-least-total identification for the constructed family. The interpretation
-of the triples as full chains in the ranked order, LYM equivalence,
-deletion argument, input size, hardness of \partprob{} and membership
-in \(\NP\) use written mathematics or cited results. Theorem~\ref{thm:exact}
-is also a written proof. The reproduction guide distinguishes the two
-exports and the checks performed on each. Specialist assessment and
-priority remain open.
+The third claim, \texttt{partition}, specializes the reduction to the
+bounded item data. It gives the equivalence at \(3qd-q\) for every
+realization. The fourth, \texttt{faithful}, identifies paths with legal
+triples and proves that the unrestricted path model agrees with uniform
+vertex counts at every support budget.
+
+For \(m>0\), \texttt{Review.minimum\_direct} in \texttt{formal/Minimum.lean}
+equates \texttt{possible T 1 k} with placing natural multiplicities
+directly on legal triples, using at most \(k\) of them, with uniform counts
+within ranks and total \(m(m+1)\). The lemmas \texttt{direct\_lcm},
+\texttt{consecutive\_lcm} and \texttt{minimum\_attained} establish divisibility
+and attainment of the least total. The supplement includes separate
+exports for this check and the reduction.
+
+The interpretation as full chains, the LYM equivalence, minimality,
+the complexity arguments and Theorem~\ref{thm:exact} rely on the written
+proofs and cited results. Specialist assessment and priority remain open.
 
 \subhead{Contributions and AI assistance}
-Nicholas Beauchamp set the research direction on representing complete
-histories and requested formal verification. Under his direction OpenAI
-Codex developed the construction, proofs, formalization, checks and draft.
-Anthropic Claude reviewed earlier drafts and reported a separate
-Nanoda check of the reduction export.
-
+Nicholas Beauchamp directed the research on representing complete histories
+and requested formal verification. OpenAI Codex developed the construction,
+proofs, formalization and checks, and wrote and revised the manuscript.
+Anthropic Claude reviewed earlier drafts and reported a separate Nanoda
+check of the reduction export.
 \begingroup
 \small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{3pt}
 \bibitem{CLL}
 Y. Chen, S. Li and Z. Liang.
-\href{https://arxiv.org/abs/2504.18037}{Complexity and approximation algorithms for fixed charge transportation problems}.
-arXiv:2504.18037 (2025).
+\href{https://arxiv.org/abs/2504.18037v1}{Complexity and approximation algorithms for fixed charge transportation problems}.
+arXiv:2504.18037v1 (2025).
 
 \bibitem{EL}
 M. M. Etkind and N. Lev.
@@ -546,6 +574,11 @@ W. H. Freeman, San Francisco, 1979.
 D. J. Kleitman.
 \href{https://ir.cwi.nl/pub/13259/13259D.pdf\#page=85}{On an extremal property of antichains in partial orders. The LYM property and some of its implications and applications}.
 In M. Hall, Jr. and J. H. van Lint (eds.), \emph{Combinatorics, Part 2}, Math. Centre Tracts \textbf{56} (1974), 77--90.
+
+\bibitem{LLCX}
+Z. Liang, S. Li, Y. Chen and Z. Xu.
+\href{https://doi.org/10.1016/j.jcss.2026.103830}{Complexity and approximation algorithms for fixed charge transportation problems}.
+\emph{J. Comput. System Sci.} \textbf{162} (2026), 103830.
 
 \bibitem{Patcas}
 C. P\u{a}tca\c{s}.

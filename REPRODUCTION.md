@@ -1,5 +1,7 @@
 # Regular coverings of three-rank orders
 
+Version 2 · 18 December 2026
+
 This supplement checks the finite reduction at the heart of the NP-completeness argument. The question asks how many **different** full chains must occur. A chain used ten times contributes ten to the total and one to the support.
 
 ## What the formalization says
@@ -18,6 +20,8 @@ Read [Question.lean](formal/Question.lean) first. The outer ranks are indexed by
 [Minimum.lean](formal/Minimum.lean) puts multiplicities directly on legal triples. For *m* positive, `Review.minimum_direct` proves that scale one means total *m*(*m*+1) with uniform counts within each rank, at every support budget. The divisibility lemmas `direct_lcm` and `consecutive_lcm` give the lower bound. `minimum_attained` proves that some budget attains this total.
 
 The interpretation as a ranked poset, the link to minimal LYM orders, input recognition, reduction size, the cited hardness of 3-PARTITION and membership in NP use written arguments. The general formula and equality test for three-rank minimal LYM orders are also written proofs. The formal results concern the constructed family.
+
+In [Link.lean](formal/Link.lean), `Review.first` proves the construction, `Review.second` proves the threshold equivalence, `Review.third` specializes it to 3-Partition and `Review.fourth` proves the correspondence with direct vertex counts. These names are retained to match the exported proofs.
 
 ## Files and quick checks
 
@@ -53,7 +57,7 @@ The second script independently enumerates the diagrams up to permutations withi
 
 ## Lean source and kernel replay
 
-Use [Lean 4.34.0](https://github.com/leanprover/lean4/tree/293d5d0c0c3f3dded4688b3ccd6a33939ac5102b), Git and a clean, built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435). The following shell commands assume elan is available. Use a fresh directory for Mathlib.
+Use [Lean 4.34.0](https://github.com/leanprover/lean4/tree/293d5d0c0c3f3dded4688b3ccd6a33939ac5102b), Git and a clean, built [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435). The following commands use a POSIX shell with elan available. Use a fresh directory for Mathlib.
 
 ~~~sh
 elan toolchain install leanprover/lean4:v4.34.0
@@ -66,6 +70,14 @@ export COVER_LEAN="$(elan which lean)"
 export COVER_MATHLIB="$(cd ../regular-mathlib && pwd)"
 python -I -B verify.py preflight
 python -I -B verify.py build ../regular-build
+~~~
+
+In PowerShell, first save the folder containing `verify.py` with `$project = (Get-Location).Path` before cloning Mathlib. Run the installation and checkout commands through `lake exe cache get`. While inside the Mathlib checkout, use the following commands in place of `cd -` and the two `export` lines. Then run the two Python commands above.
+
+~~~powershell
+$env:COVER_MATHLIB = (Get-Location).Path
+$env:COVER_LEAN = (elan which lean).Trim()
+Set-Location -LiteralPath $project
 ~~~
 
 All path variables must be absolute. `COVER_LEAN` points to the compiler executable in the toolchain. Set `COVER_CHECKER` separately if `leanchecker` is installed elsewhere. The script checks the compiler revision, [dependency pins](notices/sources.json) and tracked Git files. Use trusted dependency builds or build them from source. Revision checks alone cannot authenticate prebuilt objects.
