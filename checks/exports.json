@@ -1,0 +1,103 @@
+{
+  "reduction": {
+    "module": "Seal",
+    "roots": [
+      "Review.certified"
+    ],
+    "count": 6533,
+    "sha256": "ad58a0d5b2cccac0bb1924021cd4c826fbadcbce85a89a5829071d4066a3f933",
+    "readback_sha256": "12be40d1dd4731db42fe3f479e105281cc08280ae747f594ceeea0c451632f1a",
+    "config": {
+      "export_file_path": "proof.ndjson",
+      "use_stdin": false,
+      "num_threads": 2,
+      "stack_size_bytes": 67108864,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unpermitted_axiom_hard_error": true,
+      "nat_extension": true,
+      "string_extension": true,
+      "pp_declars": [
+        "Review.results",
+        "Review.construction",
+        "Review.reduction",
+        "Review.partition",
+        "Review.indispensable",
+        "Review.minimumTotal",
+        "Review.anyTotal",
+        "Review.faithful",
+        "Review.fromPaths",
+        "Regular.Uniform",
+        "Regular.Triples",
+        "Regular.support",
+        "Regular.Trees.Legal",
+        "Regular.allowed",
+        "Review.certified",
+        "Review.first",
+        "Review.second",
+        "Review.third",
+        "Regular.threshold",
+        "Regular.build_trees",
+        "Regular.uniform_iff",
+        "Regular.incidence",
+        "Regular.Trees.triples_bijective",
+        "Regular.threes"
+      ],
+      "pp_to_stdout": false,
+      "pp_output_path": "readback.txt",
+      "pp_options": {
+        "proofs": false,
+        "width": 115
+      },
+      "print_success_message": true
+    }
+  },
+  "minimum": {
+    "module": "Minimum",
+    "roots": [
+      "Review.direct_lcm",
+      "Review.consecutive_lcm",
+      "Review.minimum_direct",
+      "Review.minimum_attained"
+    ],
+    "count": 5644,
+    "sha256": "2f77f2e5fa6a0999e20cbd5b926f880781be3167713f51af0d5dbab0d552cbae",
+    "readback_sha256": "4363af0c65d2a53602d20d46ee37c27ebed8ca36f017bae50636a0567c0a1297",
+    "config": {
+      "export_file_path": "proof.ndjson",
+      "use_stdin": false,
+      "num_threads": 2,
+      "stack_size_bytes": 67108864,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unpermitted_axiom_hard_error": true,
+      "nat_extension": true,
+      "string_extension": true,
+      "pp_declars": [
+        "Review.directAt",
+        "Regular.Trees.Legal",
+        "Regular.allowed",
+        "Regular.possible",
+        "Regular.Balanced",
+        "Regular.support",
+        "Review.direct_lcm",
+        "Review.consecutive_lcm",
+        "Review.minimum_direct",
+        "Review.minimum_attained"
+      ],
+      "pp_to_stdout": false,
+      "pp_output_path": "readback.txt",
+      "pp_options": {
+        "proofs": false,
+        "width": 115
+      },
+      "print_success_message": true
+    }
+  }
+}
